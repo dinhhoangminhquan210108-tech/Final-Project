@@ -21,6 +21,7 @@ terminal instead of being emailed.
 | Name, address, phone, email, opening hours | `data/site.json` |
 | Bakes, prices (VND), descriptions, "Fresh this week" (`"featured": true`) | `data/bakes.json` |
 | Photos for each bake | `data/images.json` (keyed by bake `id`) |
+| Home page hero, café and coffee photos | `photos` in `data/site.json` |
 | Our story page | `views/story.ejs` |
 | Colours and fonts | top of `public/css/style.css` |
 

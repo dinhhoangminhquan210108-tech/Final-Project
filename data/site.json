@@ -6,9 +6,38 @@
   "phone": "+84 28 0000 0000",
   "email": "hello@cottagebakery.example",
   "hours": [
-    { "days": "Tuesday to Friday", "time": "7:00 – 18:00" },
-    { "days": "Saturday and Sunday", "time": "7:30 – 16:00" },
-    { "days": "Monday", "time": "Closed, we're baking" }
+    {
+      "days": "Tuesday to Friday",
+      "time": "7:00 – 18:00"
+    },
+    {
+      "days": "Saturday and Sunday",
+      "time": "7:30 – 16:00"
+    },
+    {
+      "days": "Monday",
+      "time": "Closed, we're baking"
+    }
   ],
-  "orderNotice": "Whole cakes need 48 hours' notice."
+  "orderNotice": "Whole cakes need 48 hours' notice.",
+  "photos": {
+    "hero": {
+      "url": "https://images.unsplash.com/photo-1566698629409-787a68fc5724",
+      "alt": "Assorted loaves in a wicker basket on a dark table",
+      "credit": "Mae Mu",
+      "creditUrl": "https://unsplash.com/@picoftasty?utm_source=cottage_bakery&utm_medium=referral"
+    },
+    "interior": {
+      "url": "https://images.unsplash.com/photo-1627743914480-5c0a391767f0",
+      "alt": "A quiet café corner with wooden tables by a sunny window",
+      "credit": "Do Nhu",
+      "creditUrl": "https://unsplash.com/@donhu06?utm_source=cottage_bakery&utm_medium=referral"
+    },
+    "coffee": {
+      "url": "https://images.unsplash.com/photo-1558220829-4694a46bb01f",
+      "alt": "A cappuccino with latte art on a dark wooden counter",
+      "credit": "Kae Ng",
+      "creditUrl": "https://unsplash.com/@ffkae?utm_source=cottage_bakery&utm_medium=referral"
+    }
+  }
 }

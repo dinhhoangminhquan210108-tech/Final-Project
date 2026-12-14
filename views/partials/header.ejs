@@ -7,33 +7,26 @@
   <meta name="description" content="<%= site.tagline %>">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IM+Fell+English:ital@0;1&family=Karla:wght@400;500;700&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400;1,500&family=Jost:wght@400;500&display=swap">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 </head>
-<body>
+<body class="<%= currentPath === '/' ? 'is-home' : '' %>">
   <a class="skip-link" href="#main">Skip to content</a>
-  <header class="shopfront">
-    <svg class="awning" aria-hidden="true" focusable="false" width="100%" height="44">
-      <defs>
-        <pattern id="awning-stripes" width="48" height="44" patternUnits="userSpaceOnUse">
-          <rect x="0" y="0" width="24" height="32" fill="var(--hedge)"/>
-          <circle cx="12" cy="32" r="12" fill="var(--hedge)"/>
-          <rect x="24" y="0" width="24" height="32" fill="var(--linen)"/>
-          <circle cx="36" cy="32" r="12" fill="var(--linen)"/>
-        </pattern>
-      </defs>
-      <rect width="100%" height="44" fill="url(#awning-stripes)"/>
-    </svg>
-    <div class="sign wrap">
-      <a class="sign__name" href="/"><%= site.name %></a>
+  <header class="site-header">
+    <div class="site-header__inner wrap">
+      <a class="logo" href="/"><%= site.name %></a>
       <nav aria-label="Main">
         <ul class="nav">
-          <% [['/menu', 'Menu'], ['/our-story', 'Our story'], ['/visit', 'Visit & order']].forEach(([href, label]) => { %>
+          <% [['/', 'Home'], ['/menu', 'Menu'], ['/our-story', 'Our story'], ['/visit', 'Visit']].forEach(([href, label]) => { %>
             <li><a href="<%= href %>"<% if (currentPath === href) { %> aria-current="page"<% } %>><%= label %></a></li>
           <% }) %>
         </ul>
       </nav>
+      <a class="pill pill--cream pill--small" href="/visit#order">
+        Order a cake
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>
+      </a>
     </div>
   </header>
   <main id="main">

@@ -2,8 +2,8 @@
   <footer class="footer">
     <div class="wrap footer__grid">
       <div>
-        <p class="footer__name"><%= site.name %></p>
-        <p><%= site.tagline %></p>
+        <p class="logo"><%= site.name %></p>
+        <p class="footer__tagline"><%= site.tagline %></p>
       </div>
       <div>
         <h2 class="footer__heading">Opening hours</h2>
@@ -18,7 +18,8 @@
         </address>
       </div>
     </div>
-    <p class="wrap footer__small">Photos from <a href="https://unsplash.com/?utm_source=cottage_bakery&amp;utm_medium=referral">Unsplash</a>, credited on each bake. &copy; <%= new Date().getFullYear() %> <%= site.name %>.</p>
+    <p class="wrap footer__small">Photos from <a href="https://unsplash.com/?utm_source=cottage_bakery&amp;utm_medium=referral">Unsplash</a>, credited on each photo. &copy; <%= new Date().getFullYear() %> <%= site.name %>.</p>
   </footer>
+  <script src="/js/carousel.js" defer></script>
 </body>
 </html>

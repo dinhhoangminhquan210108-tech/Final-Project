@@ -14,7 +14,8 @@
     "country": "France",
     "region": "europe",
     "description": "Baked in copper moulds from Bordeaux. A dark caramel shell around a custard of rum and vanilla.",
-    "price": 38000
+    "price": 38000,
+    "featured": true
   },
   {
     "id": "pastel-de-nata",
@@ -96,7 +97,8 @@
     "country": "Spain",
     "region": "europe",
     "description": "Baked very hot until the top is almost black, leaving a creamy, barely set centre.",
-    "price": 70000
+    "price": 70000,
+    "featured": true
   },
   {
     "id": "baklava",
@@ -104,7 +106,8 @@
     "country": "Türkiye",
     "region": "middle-east",
     "description": "Forty layers of filo, Antep pistachios and a light syrup of sugar and lemon.",
-    "price": 40000
+    "price": 40000,
+    "featured": true
   },
   {
     "id": "basbousa",
@@ -144,7 +147,8 @@
     "country": "Hong Kong",
     "region": "asia",
     "description": "Smooth, glossy egg custard in a short, buttery crust. Baked in small batches all day.",
-    "price": 25000
+    "price": 25000,
+    "featured": true
   },
   {
     "id": "mooncake",
@@ -184,7 +188,8 @@
     "country": "United States",
     "region": "americas",
     "description": "Dark chocolate and brown butter, baked until the top crackles and the centre stays fudgy.",
-    "price": 38000
+    "price": 38000,
+    "featured": true
   },
   {
     "id": "tres-leches",

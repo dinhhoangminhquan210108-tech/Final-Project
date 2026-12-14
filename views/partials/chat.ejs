@@ -1,0 +1,26 @@
+<div class="chat" data-chat>
+  <button class="chat__toggle" type="button" aria-expanded="false" aria-controls="chat-panel" data-chat-toggle>
+    <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+    <span>Ask us</span>
+  </button>
+  <section class="chat__panel" id="chat-panel" role="dialog" aria-labelledby="chat-title" hidden data-chat-panel>
+    <header class="chat__head">
+      <div>
+        <h2 class="chat__title" id="chat-title">Ask the bakery</h2>
+        <p class="chat__note">An AI assistant (Claude). It can make mistakes, so call us for anything important.</p>
+      </div>
+      <button class="chat__close" type="button" aria-label="Close chat" data-chat-close>
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </header>
+    <div class="chat__log" role="log" aria-live="polite" data-chat-log>
+      <p class="chat__msg chat__msg--assistant">Hello! Ask me about our bakes, prices, opening hours or how to order. Bạn cũng có thể hỏi bằng tiếng Việt.</p>
+    </div>
+    <form class="chat__form" data-chat-form>
+      <label class="visually-hidden" for="chat-input">Your message</label>
+      <textarea id="chat-input" name="message" rows="1" maxlength="1000" placeholder="Type your question…" required data-chat-input></textarea>
+      <button class="chat__send" type="submit" data-chat-send>Send</button>
+    </form>
+  </section>
+</div>
+<script src="/js/chat.js" defer></script>

@@ -18,6 +18,12 @@
   <div class="card__body">
     <p class="card__country"><%= bake.country %></p>
     <h3 class="card__name"><%= bake.name %></h3>
+    <% if (bake.rating) { %>
+      <a class="card__rating" href="/community?bake=<%= bake.id %>#posts">
+        <%- include('stars', { value: bake.rating.avg }) %>
+        <span><%= bake.rating.avg.toFixed(1) %> from <%= bake.rating.count %> <%= bake.rating.count === 1 ? 'review' : 'reviews' %></span>
+      </a>
+    <% } %>
     <% if (!locals.compact) { %><p class="card__desc"><%= bake.description %></p><% } %>
     <div class="card__foot">
       <span class="price"><%= formatPrice(bake.price) %></span>

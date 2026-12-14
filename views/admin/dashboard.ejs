@@ -1,0 +1,100 @@
+<%- include('../partials/header') %>
+<% const unused = codes.filter((c) => !c.used_at); const used = codes.filter((c) => c.used_at); %>
+<section class="page-head wrap admin-head">
+  <div>
+    <p class="eyebrow eyebrow--dark">For the bakery team</p>
+    <h1>Admin</h1>
+  </div>
+  <form method="post" action="/admin/logout"><button class="pill pill--small pill--light" type="submit">Sign out</button></form>
+</section>
+
+<% const notices = { 'post-deleted': 'Post deleted.', 'code-deleted': 'Code deleted.', 'code-in-use': "That code has already been used, so it can't be deleted." }; %>
+<% if (notice && notices[notice]) { %>
+  <div class="wrap"><div class="notice <%= notice === 'code-in-use' ? 'notice--error' : 'notice--ok' %>" role="status"><p><%= notices[notice] %></p></div></div>
+<% } %>
+
+<section class="section wrap" id="codes" aria-labelledby="codes-title">
+  <div class="section__head">
+    <h2 id="codes-title">Order codes</h2>
+    <p class="region__count"><%= unused.length %> unused, <%= used.length %> used</p>
+  </div>
+  <div class="admin-grid">
+    <form class="visit__form" method="post" action="/admin/codes">
+      <h3>Create codes</h3>
+      <p class="field__hint">Give one code to each customer, for example printed on the receipt. Each code works for one community post.</p>
+      <div class="field-row">
+        <div class="field">
+          <label for="count">How many</label>
+          <input id="count" name="count" type="number" min="1" max="50" value="10" required>
+        </div>
+        <div class="field">
+          <label for="note">Note <span class="optional">(optional)</span></label>
+          <input id="note" name="note" type="text" maxlength="80" placeholder="e.g. Saturday market">
+        </div>
+      </div>
+      <button class="pill pill--dark" type="submit">Create codes</button>
+    </form>
+
+    <% if (created.length) { %>
+      <div class="visit__form new-codes" role="status">
+        <h3>New codes</h3>
+        <p class="field__hint">Copy or print these now. They are also listed below until they're used.</p>
+        <ul class="code-list">
+          <% created.forEach((c) => { %><li><code><%= c %></code></li><% }) %>
+        </ul>
+      </div>
+    <% } %>
+  </div>
+
+  <div class="table-wrap">
+    <table class="admin-table">
+      <thead><tr><th scope="col">Code</th><th scope="col">Note</th><th scope="col">Created</th><th scope="col">Status</th><th scope="col"><span class="visually-hidden">Actions</span></th></tr></thead>
+      <tbody>
+        <% if (!codes.length) { %><tr><td colspan="5">No codes yet. Create some above to give to customers.</td></tr><% } %>
+        <% codes.forEach((c) => { %>
+          <tr>
+            <td><code><%= c.code %></code></td>
+            <td><%= c.note %></td>
+            <td><%= formatDate(c.created_at) %></td>
+            <td><%= c.used_at ? (c.post_id ? `Used for post ${c.post_id}` : 'Used, post deleted') : 'Unused' %></td>
+            <td>
+              <% if (!c.used_at) { %>
+                <form method="post" action="/admin/codes/<%= encodeURIComponent(c.code) %>/delete">
+                  <button class="link-button" type="submit">Delete <span class="visually-hidden"><%= c.code %></span></button>
+                </form>
+              <% } %>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section wrap" id="posts" aria-labelledby="admin-posts-title">
+  <div class="section__head">
+    <h2 id="admin-posts-title">Community posts</h2>
+    <p class="region__count"><%= posts.length %> shown, newest first</p>
+  </div>
+  <% if (!posts.length) { %>
+    <p>No posts yet. They'll appear here as soon as customers share them.</p>
+  <% } else { %>
+    <ul class="admin-posts">
+      <% posts.forEach((post) => { const bake = bakeById[post.bake_id]; %>
+        <li class="admin-post">
+          <img src="/uploads/<%= post.photo %>" alt="" width="96" height="96" loading="lazy">
+          <div>
+            <p><strong><%= bake ? bake.name : post.bake_id %></strong>, <%= post.rating %> stars, by <%= post.name %> on <%= formatDate(post.created_at) %></p>
+            <p class="admin-post__text"><%= post.body %></p>
+            <p class="field__hint">Post <%= post.id %>, code <code><%= post.code %></code></p>
+          </div>
+          <form method="post" action="/admin/posts/<%= post.id %>/delete" data-confirm="Delete this post and its photo? This can't be undone.">
+            <button class="pill pill--small pill--danger" type="submit">Delete <span class="visually-hidden">post <%= post.id %></span></button>
+          </form>
+        </li>
+      <% }) %>
+    </ul>
+  <% } %>
+</section>
+<script src="/js/admin.js" defer></script>
+<%- include('../partials/footer') %>

@@ -20,6 +20,7 @@
     </div>
     <p class="wrap footer__small">Photos from <a href="https://unsplash.com/?utm_source=cottage_bakery&amp;utm_medium=referral">Unsplash</a>, credited on each photo. &copy; <%= new Date().getFullYear() %> <%= site.name %>.</p>
   </footer>
+  <% if (chatEnabled && !currentPath.startsWith('/admin')) { %><%- include('chat') %><% } %>
   <script src="/js/carousel.js" defer></script>
 </body>
 </html>

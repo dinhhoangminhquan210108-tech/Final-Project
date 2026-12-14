@@ -1,0 +1,127 @@
+<%- include('partials/header') %>
+<section class="page-head wrap">
+  <p class="eyebrow eyebrow--dark">From our customers</p>
+  <h1>Community</h1>
+  <p class="lede">Photos and reviews from people who ordered from us. Every post comes with an order code from a real receipt.</p>
+  <div class="actions">
+    <a class="pill pill--dark" href="#share">Share your bake</a>
+  </div>
+</section>
+
+<section class="section wrap" id="posts" aria-labelledby="posts-title">
+  <div class="section__head">
+    <h2 id="posts-title"><%= filter ? bakeById[filter].name : 'Latest posts' %></h2>
+    <form class="filter-form" method="get" action="/community#posts">
+      <label for="filter-bake" class="visually-hidden">Show posts about</label>
+      <select id="filter-bake" name="bake">
+        <option value="">All bakes</option>
+        <% menu.forEach((b) => { %>
+          <option value="<%= b.id %>"<% if (filter === b.id) { %> selected<% } %>><%= b.name %><% if (ratings[b.id]) { %> (<%= ratings[b.id].count %>)<% } %></option>
+        <% }) %>
+      </select>
+      <button class="pill pill--small pill--dark" type="submit">Show</button>
+    </form>
+  </div>
+
+  <% if (status === 'posted') { %>
+    <div class="notice notice--ok" role="status"><p><strong>Your post is up.</strong> Thank you for sharing your bake.</p></div>
+  <% } %>
+
+  <% if (filter && ratings[filter]) { %>
+    <p class="rating-summary"><%- include('partials/stars', { value: ratings[filter].avg }) %> <strong><%= ratings[filter].avg.toFixed(1) %></strong> from <%= ratings[filter].count %> <%= ratings[filter].count === 1 ? 'review' : 'reviews' %></p>
+  <% } %>
+
+  <% if (!posts.length) { %>
+    <div class="empty-posts">
+      <p><%= filter ? `No one has posted about the ${bakeById[filter].name} yet.` : 'No posts yet.' %> Ordered from us? Your photo could be the first.</p>
+      <a class="pill pill--dark" href="#share">Share your bake</a>
+    </div>
+  <% } else { %>
+    <div class="posts">
+      <% posts.forEach((post) => { const bake = bakeById[post.bake_id]; %>
+        <article class="post">
+          <img class="post__photo" src="/uploads/<%= post.photo %>" loading="lazy" decoding="async" width="600" height="600"
+               alt="Photo of <%= bake ? bake.name : 'a bake' %> shared by <%= post.name %>">
+          <div class="post__body">
+            <%- include('partials/stars', { value: post.rating }) %>
+            <h3 class="post__bake"><% if (bake) { %><a href="/community?bake=<%= bake.id %>#posts"><%= bake.name %></a><% } else { %>A bake no longer on the menu<% } %></h3>
+            <p class="post__text"><%= post.body %></p>
+            <p class="post__meta"><%= post.name %>, <time datetime="<%= post.created_at.replace(' ', 'T') %>Z"><%= formatDate(post.created_at) %></time></p>
+          </div>
+        </article>
+      <% }) %>
+    </div>
+    <% if (pages > 1) { %>
+      <nav class="pager" aria-label="Pages of posts">
+        <% if (page > 1) { %><a class="pill pill--small pill--light" href="/community?<%= filter ? `bake=${filter}&` : '' %>page=<%= page - 1 %>#posts">Newer posts</a><% } %>
+        <span>Page <%= page %> of <%= pages %></span>
+        <% if (page < pages) { %><a class="pill pill--small pill--light" href="/community?<%= filter ? `bake=${filter}&` : '' %>page=<%= page + 1 %>#posts">Older posts</a><% } %>
+      </nav>
+    <% } %>
+  <% } %>
+</section>
+
+<section class="section wrap share" id="share" aria-labelledby="share-title">
+  <div class="share__intro">
+    <p class="eyebrow eyebrow--dark">Ordered from us?</p>
+    <h2 id="share-title" class="display">Share your <span class="script">bake</span></h2>
+    <p>Post a photo and tell others what you thought. You'll need the order code printed on your receipt. Each code works for one post.</p>
+    <p class="field__hint">Your post appears on this page straight away, with the name you choose. We remove posts that aren't about our bakes.</p>
+  </div>
+
+  <div class="visit__form">
+    <% if (status === 'limited') { %>
+      <div class="notice notice--error" role="alert"><p><strong>Too many posts from this connection.</strong> Please wait an hour and try again.</p></div>
+    <% } %>
+    <% if (Object.keys(errors).length) { %>
+      <div class="notice notice--error" role="alert"><p><strong>Your post wasn't shared yet.</strong> Please check the highlighted fields<% if (!errors.photo) { %> and choose your photo again<% } %>.</p></div>
+    <% } %>
+    <form method="post" action="/community#share" enctype="multipart/form-data" novalidate>
+      <% const v = (k) => values[k] == null ? '' : values[k]; %>
+      <div class="field<% if (errors.code) { %> field--error<% } %>">
+        <label for="code">Order code</label>
+        <p class="field__hint" id="code-hint">Printed on your receipt, for example <code>CB-7KQ4-M2XZ</code>.</p>
+        <input id="code" name="code" type="text" autocomplete="off" autocapitalize="characters" spellcheck="false" required value="<%= v('code') %>" aria-describedby="code-hint<% if (errors.code) { %> code-error<% } %>"<% if (errors.code) { %> aria-invalid="true"<% } %>>
+        <% if (errors.code) { %><p class="field__error" id="code-error"><%= errors.code %></p><% } %>
+      </div>
+      <div class="field-row">
+        <div class="field<% if (errors.name) { %> field--error<% } %>">
+          <label for="post-name">Name to show</label>
+          <input id="post-name" name="name" type="text" autocomplete="given-name" maxlength="60" required value="<%= v('name') %>"<% if (errors.name) { %> aria-invalid="true" aria-describedby="name-error"<% } %>>
+          <% if (errors.name) { %><p class="field__error" id="name-error"><%= errors.name %></p><% } %>
+        </div>
+        <div class="field<% if (errors.bake) { %> field--error<% } %>">
+          <label for="post-bake">Which bake?</label>
+          <select id="post-bake" name="bake" required<% if (errors.bake) { %> aria-invalid="true" aria-describedby="bake-error"<% } %>>
+            <option value="">Choose a bake</option>
+            <% menu.forEach((b) => { %><option value="<%= b.id %>"<% if (v('bake') === b.id) { %> selected<% } %>><%= b.name %></option><% }) %>
+          </select>
+          <% if (errors.bake) { %><p class="field__error" id="bake-error"><%= errors.bake %></p><% } %>
+        </div>
+      </div>
+      <fieldset class="field rating-input<% if (errors.rating) { %> field--error<% } %>"<% if (errors.rating) { %> aria-describedby="rating-error"<% } %>>
+        <legend>Your rating</legend>
+        <div class="rating-input__stars">
+          <% for (let i = 1; i <= 5; i++) { %>
+            <input type="radio" id="rating-<%= i %>" name="rating" value="<%= i %>"<% if (Number(v('rating')) === i) { %> checked<% } %>>
+            <label for="rating-<%= i %>"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6.1L12 16.8l-5.4 2.9 1.1-6.1-4.5-4.2 6.1-.8L12 3Z"/></svg><span class="visually-hidden"><%= i %> <%= i === 1 ? 'star' : 'stars' %></span></label>
+          <% } %>
+        </div>
+        <% if (errors.rating) { %><p class="field__error" id="rating-error"><%= errors.rating %></p><% } %>
+      </fieldset>
+      <div class="field<% if (errors.body) { %> field--error<% } %>">
+        <label for="post-body">Your review</label>
+        <textarea id="post-body" name="body" rows="5" maxlength="1000" required<% if (errors.body) { %> aria-invalid="true" aria-describedby="body-error"<% } %>><%= v('body') %></textarea>
+        <% if (errors.body) { %><p class="field__error" id="body-error"><%= errors.body %></p><% } %>
+      </div>
+      <div class="field<% if (errors.photo) { %> field--error<% } %>">
+        <label for="photo">Photo</label>
+        <p class="field__hint" id="photo-hint">JPG, PNG or WebP, up to <%= maxUploadMb %> MB. We remove location data from the photo before it's shown.</p>
+        <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp" required aria-describedby="photo-hint<% if (errors.photo) { %> photo-error<% } %>"<% if (errors.photo) { %> aria-invalid="true"<% } %>>
+        <% if (errors.photo) { %><p class="field__error" id="photo-error"><%= errors.photo %></p><% } %>
+      </div>
+      <button class="pill pill--dark" type="submit">Share post</button>
+    </form>
+  </div>
+</section>
+<%- include('partials/footer') %>

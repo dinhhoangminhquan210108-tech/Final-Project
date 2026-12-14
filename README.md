@@ -43,6 +43,60 @@ before going live.
 
 A bake without a photo shows a simple drawing until you add one.
 
+## Community page
+
+`/community` shows photos and reviews from customers. To post, a customer needs
+an **order code** from their receipt, such as `CB-7KQ4-M2XZ`. Each code works
+for one post, and posts appear straight away.
+
+The bakery team manages it at `/admin`:
+
+- **Create codes**: make up to 50 at a time and print or write them on receipts.
+- **Delete posts**: removes the post and its photo. The code stays used.
+- Unused codes can be deleted too.
+
+Admin is turned off until `ADMIN_PASSWORD` is set. Set `SESSION_SECRET` as well,
+or everyone is signed out whenever the site restarts.
+
+Uploaded photos are resized to at most 1200 px and saved as WebP. This also
+removes location and camera data from phone photos.
+
+### Where the data lives
+
+Posts are stored in a SQLite database and photos in an `uploads` folder, both
+inside `DATA_DIR` (default `./storage`, which is not in git).
+
+**On Hostinger this folder may be erased when the site is redeployed from
+GitHub.** To keep posts safe:
+
+- Set `DATA_DIR` to a folder outside the app folder, if your plan allows it.
+- Download a backup of the folder regularly with hPanel's File Manager,
+  especially before redeploying.
+
+`better-sqlite3` and `sharp` include compiled code. `npm install` on Hostinger
+downloads the right version for its servers; if the build fails, check the
+deploy log for these two packages.
+
+## Chat assistant
+
+Every page (except `/admin`) has an **Ask us** button that opens a chat with
+Claude, Anthropic's AI assistant. It answers questions about the menu, prices,
+opening hours, ordering and the community page, using the facts in
+`data/site.json` and `data/bakes.json`, so keep those files up to date.
+It can't take orders or payments; it sends people to the Visit page instead.
+
+To turn it on, set `ANTHROPIC_API_KEY` (create one in the Claude Console at
+platform.claude.com, under API keys). Without a key the button is hidden.
+
+- Model: Claude Opus 5.5 (`claude-opus-5-5`) by default. Set `CHAT_MODEL`,
+  for example to `claude-haiku-5-5`, to spend less per message.
+- Each reply costs a little money on your Anthropic account. To keep costs
+  predictable: each visitor can send 20 messages per 10 minutes, messages are
+  limited to 1,000 characters, only the last 12 messages are sent, and replies
+  are kept short. You can also set a monthly spend limit in the Console.
+- Conversations are kept only in the visitor's browser tab and are not saved
+  on the server. Messages are sent to Anthropic to generate the reply.
+
 ## Push to GitHub
 
 Create an empty repository on GitHub (no README), then:
@@ -71,6 +125,11 @@ git push -u origin main
    | `SMTP_USER` | your Hostinger mailbox, e.g. `hello@your-domain.com` |
    | `SMTP_PASS` | that mailbox's password |
    | `CONTACT_TO` | where enquiries should arrive |
+   | `ADMIN_PASSWORD` | password for `/admin` |
+   | `SESSION_SECRET` | a long random string |
+   | `DATA_DIR` | optional, see "Where the data lives" |
+   | `ANTHROPIC_API_KEY` | turns on the chat assistant |
+   | `CHAT_MODEL` | optional, see "Chat assistant" |
 
 5. Deploy. Each push to `main` can redeploy automatically if you turn that on.
 

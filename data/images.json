@@ -140,5 +140,13 @@
   "maamoul": {
     "url": "/img/bakes/maamoul.png",
     "alt": "Ma'amoul dusted with icing sugar, one broken open to show a pistachio filling"
+  },
+  "pandan-chiffon": {
+    "url": "/img/bakes/pandan-chiffon.png",
+    "alt": "A pandan chiffon cake topped with cream and berries, cut open to show its green crumb"
+  },
+  "banh-bo-nuong": {
+    "url": "/img/bakes/banh-bo-nuong.webp",
+    "alt": "Bánh bò nướng cut into wedges, showing a green honeycomb crumb under a browned crust"
   }
 }

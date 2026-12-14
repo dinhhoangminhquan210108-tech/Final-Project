@@ -1,0 +1,16 @@
+<%- include('../partials/header') %>
+<section class="page-head wrap admin-login">
+  <p class="eyebrow eyebrow--dark">For the bakery team</p>
+  <h1>Admin sign in</h1>
+  <div class="visit__form">
+    <% if (error) { %><div class="notice notice--error" role="alert"><p><%= error %></p></div><% } %>
+    <form method="post" action="/admin/login">
+      <div class="field">
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button class="pill pill--dark" type="submit">Sign in</button>
+    </form>
+  </div>
+</section>
+<%- include('../partials/footer') %>

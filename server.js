@@ -6,6 +6,12 @@ const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
 const nodemailer = require('nodemailer');
 
+const store = require('./lib/db');
+const communityRoutes = require('./routes/community');
+const adminRoutes = require('./routes/admin');
+const chatRoutes = require('./routes/chat');
+const assistant = require('./lib/assistant');
+
 const site = require('./data/site.json');
 const bakes = require('./data/bakes.json');
 const images = loadImages();
@@ -35,6 +41,8 @@ app.use(
 );
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: isProd ? '7d' : 0 }));
+// Customer photos from the community page, kept outside the code folder.
+app.use('/uploads', express.static(store.UPLOAD_DIR, { maxAge: isProd ? '30d' : 0, index: false }));
 
 const regions = [
   { id: 'europe', label: 'Europe' },
@@ -44,11 +52,25 @@ const regions = [
 ];
 
 const menu = bakes.map((bake) => ({ ...bake, image: images[bake.id] || null }));
+const bakeById = Object.fromEntries(menu.map((bake) => [bake.id, bake]));
+
+// Adds each bake's average community rating, if it has any reviews.
+const withRatings = (list) => {
+  const ratings = store.ratingSummary();
+  return list.map((bake) => ({ ...bake, rating: ratings[bake.id] || null }));
+};
 const countryCount = new Set(bakes.map((b) => b.country)).size;
 
 const vnd = new Intl.NumberFormat('vi-VN');
 app.locals.site = site;
+// The chat button only appears when an Anthropic API key is set.
+app.locals.chatEnabled = assistant.isEnabled();
 app.locals.formatPrice = (value) => `${vnd.format(value)} ₫`;
+// SQLite stores times in UTC; show dates as they are in Vietnam.
+const dateFormat = new Intl.DateTimeFormat('en-GB', {
+  day: 'numeric', month: 'long', year: 'numeric', timeZone: 'Asia/Ho_Chi_Minh',
+});
+app.locals.formatDate = (sqliteTime) => dateFormat.format(new Date(`${sqliteTime.replace(' ', 'T')}Z`));
 // Local images (paths starting with "/") are served as they are;
 // Unsplash images are resized by Unsplash's image CDN.
 app.locals.isLocalImage = (image) => image.url.startsWith('/');
@@ -65,7 +87,7 @@ app.use((req, res, next) => {
 app.get('/', (req, res) => {
   res.render('home', {
     title: 'Bakes from around the world',
-    featured: menu.filter((b) => b.featured),
+    featured: withRatings(menu.filter((b) => b.featured)),
     bakeCount: menu.length,
     countryCount,
     regions: regions.map((r) => ({
@@ -77,7 +99,7 @@ app.get('/', (req, res) => {
 
 app.get('/menu', (req, res) => {
   const active = regions.some((r) => r.id === req.query.region) ? req.query.region : 'all';
-  res.render('menu', { title: 'Menu', menu, regions, active });
+  res.render('menu', { title: 'Menu', menu: withRatings(menu), regions, active });
 });
 
 app.get('/our-story', (req, res) => {
@@ -135,6 +157,10 @@ app.post('/visit', contactLimiter, async (req, res) => {
     res.status(502).render('visit', { title: 'Visit & order', values, errors: {}, status: 'failed', menu });
   }
 });
+
+app.use('/community', communityRoutes({ menu, bakeById }));
+app.use('/admin', adminRoutes({ bakeById, isProd }));
+app.use('/api/chat', chatRoutes({ site, menu }));
 
 app.use((req, res) => {
   res.status(404).render('404', { title: 'Page not found' });

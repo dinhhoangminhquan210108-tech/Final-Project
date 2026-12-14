@@ -1,0 +1,24 @@
+  </main>
+  <footer class="footer">
+    <div class="wrap footer__grid">
+      <div>
+        <p class="footer__name"><%= site.name %></p>
+        <p><%= site.tagline %></p>
+      </div>
+      <div>
+        <h2 class="footer__heading">Opening hours</h2>
+        <%- include('hours') %>
+      </div>
+      <div>
+        <h2 class="footer__heading">Find us</h2>
+        <address>
+          <%= site.address %><br>
+          <a href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a><br>
+          <a href="mailto:<%= site.email %>"><%= site.email %></a>
+        </address>
+      </div>
+    </div>
+    <p class="wrap footer__small">Photos from <a href="https://unsplash.com/?utm_source=cottage_bakery&amp;utm_medium=referral">Unsplash</a>, credited on each bake. &copy; <%= new Date().getFullYear() %> <%= site.name %>.</p>
+  </footer>
+</body>
+</html>

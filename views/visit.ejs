@@ -1,0 +1,88 @@
+<%- include('partials/header') %>
+<section class="page-head wrap">
+  <h1>Visit &amp; order</h1>
+  <p class="lede">Come by for a coffee and something warm, or send us a message to order a whole cake. <%= site.orderNotice %></p>
+</section>
+<div class="wrap visit">
+  <section class="visit__info" aria-labelledby="find-title">
+    <h2 id="find-title">Find us</h2>
+    <address>
+      <%= site.address %><br>
+      <a href="<%= site.mapUrl %>" rel="noopener">Open in Google Maps</a>
+    </address>
+    <h3>Opening hours</h3>
+    <%- include('partials/hours') %>
+    <h3>Call or email</h3>
+    <p>
+      <a href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a><br>
+      <a href="mailto:<%= site.email %>"><%= site.email %></a>
+    </p>
+  </section>
+
+  <section class="visit__form" id="order" aria-labelledby="order-title">
+    <h2 id="order-title">Send us a message</h2>
+    <% if (status === 'sent') { %>
+      <div class="notice notice--ok" role="status">
+        <p><strong>Message sent.</strong> We reply within one day, usually the same afternoon.</p>
+      </div>
+    <% } else if (status === 'failed') { %>
+      <div class="notice notice--error" role="alert">
+        <p><strong>Your message wasn't sent.</strong> Our email is having trouble right now. Please call us on <a href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a> or try again in a few minutes.</p>
+      </div>
+    <% } else if (status === 'limited') { %>
+      <div class="notice notice--error" role="alert">
+        <p><strong>Too many messages from this connection.</strong> Please wait 15 minutes, or call us on <a href="tel:<%= site.phone.replace(/\s/g, '') %>"><%= site.phone %></a>.</p>
+      </div>
+    <% } %>
+    <% if (Object.keys(errors).length) { %>
+      <div class="notice notice--error" role="alert">
+        <p><strong>Please check the highlighted fields.</strong></p>
+      </div>
+    <% } %>
+    <form method="post" action="/visit#order" novalidate>
+      <% const field = (name) => values[name] || ''; %>
+      <div class="field<% if (errors.name) { %> field--error<% } %>">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required value="<%= field('name') %>"<% if (errors.name) { %> aria-invalid="true" aria-describedby="name-error"<% } %>>
+        <% if (errors.name) { %><p class="field__error" id="name-error"><%= errors.name %></p><% } %>
+      </div>
+      <div class="field<% if (errors.email) { %> field--error<% } %>">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required value="<%= field('email') %>"<% if (errors.email) { %> aria-invalid="true" aria-describedby="email-error"<% } %>>
+        <% if (errors.email) { %><p class="field__error" id="email-error"><%= errors.email %></p><% } %>
+      </div>
+      <div class="field">
+        <label for="phone">Phone <span class="optional">(optional)</span></label>
+        <input id="phone" name="phone" type="tel" autocomplete="tel" value="<%= field('phone') %>">
+      </div>
+      <div class="field-row">
+        <div class="field">
+          <label for="bake">Which bake? <span class="optional">(optional)</span></label>
+          <select id="bake" name="bake">
+            <option value="">Just a question</option>
+            <% menu.forEach((b) => { %>
+              <option<% if (field('bake') === b.name) { %> selected<% } %>><%= b.name %></option>
+            <% }) %>
+          </select>
+        </div>
+        <div class="field<% if (errors.date) { %> field--error<% } %>">
+          <label for="date">Needed on <span class="optional">(optional)</span></label>
+          <input id="date" name="date" type="date" value="<%= field('date') %>"<% if (errors.date) { %> aria-invalid="true" aria-describedby="date-error"<% } %>>
+          <% if (errors.date) { %><p class="field__error" id="date-error"><%= errors.date %></p><% } %>
+        </div>
+      </div>
+      <div class="field<% if (errors.message) { %> field--error<% } %>">
+        <label for="message">Message</label>
+        <p class="field__hint" id="message-hint">For whole cakes, tell us the size and any writing you'd like on top.</p>
+        <textarea id="message" name="message" rows="6" required aria-describedby="message-hint<% if (errors.message) { %> message-error<% } %>"<% if (errors.message) { %> aria-invalid="true"<% } %>><%= field('message') %></textarea>
+        <% if (errors.message) { %><p class="field__error" id="message-error"><%= errors.message %></p><% } %>
+      </div>
+      <div class="hp" aria-hidden="true">
+        <label for="website">Leave this empty</label>
+        <input id="website" name="website" type="text" tabindex="-1" autocomplete="off">
+      </div>
+      <button class="button" type="submit">Send message</button>
+    </form>
+  </section>
+</div>
+<%- include('partials/footer') %>

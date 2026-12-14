@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+<section class="page-head wrap">
+  <h1>The menu</h1>
+  <p class="lede">Everything we bake, grouped by where the recipe comes from. Prices are per piece unless the description says otherwise.</p>
+  <nav class="filters" aria-label="Filter by region">
+    <a href="/menu" class="chip"<% if (active === 'all') { %> aria-current="true"<% } %>>Everything</a>
+    <% regions.forEach((r) => { %>
+      <a href="/menu?region=<%= r.id %>" class="chip"<% if (active === r.id) { %> aria-current="true"<% } %>><%= r.label %></a>
+    <% }) %>
+  </nav>
+</section>
+<% regions.filter((r) => active === 'all' || r.id === active).forEach((r) => {
+     const items = menu.filter((b) => b.region === r.id); %>
+  <section class="section wrap region" aria-labelledby="region-<%= r.id %>">
+    <div class="section__head">
+      <h2 id="region-<%= r.id %>"><%= r.label %></h2>
+      <p class="region__count"><%= items.length %> bakes</p>
+    </div>
+    <div class="cards">
+      <% items.forEach((bake) => { %><%- include('partials/bake-card', { bake }) %><% }) %>
+    </div>
+  </section>
+<% }) %>
+<%- include('partials/footer') %>

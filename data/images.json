@@ -1,0 +1,140 @@
+{
+  "croissant": {
+    "url": "https://images.unsplash.com/photo-1623334044303-241021148842",
+    "alt": "Rows of golden croissants on baking paper",
+    "credit": "Conor Brown",
+    "creditUrl": "https://unsplash.com/@commonboxturtle?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "canele": {
+    "url": "https://images.unsplash.com/photo-1795516806319-ab71a7184d9b",
+    "alt": "A single dark caramelised canelé on a small metal plate",
+    "credit": "Artem Horovenko",
+    "creditUrl": "https://unsplash.com/@nsobject?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "pastel-de-nata": {
+    "url": "https://images.unsplash.com/photo-1716360806681-b4defdfba134",
+    "alt": "Pastéis de nata with blistered tops on a plate",
+    "credit": "Magdalena Raczka",
+    "creditUrl": "https://unsplash.com/@magda_raczka?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "cannoli": {
+    "url": "https://images.unsplash.com/photo-1600835768553-0cc19062f912",
+    "alt": "Cannoli filled with sweet ricotta",
+    "credit": "Claudio Pantoni",
+    "creditUrl": "https://unsplash.com/@cpantoni?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "tiramisu": {
+    "url": "https://images.unsplash.com/photo-1571877227200-a0d98ea607e9",
+    "alt": "A slice of tiramisu dusted with cocoa",
+    "credit": "Marianna OLE",
+    "creditUrl": "https://unsplash.com/@marianna_ole?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "sachertorte": {
+    "url": "https://images.unsplash.com/photo-1627394728092-d080498ae85d",
+    "alt": "A slice of chocolate torte with a glossy glaze",
+    "credit": "Luke Wang",
+    "creditUrl": "https://unsplash.com/@illeqi?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "apfelstrudel": {
+    "url": "https://images.unsplash.com/photo-1776940486660-075c0d30f036",
+    "alt": "A slice of apple strudel on a plate",
+    "credit": "Yulya F",
+    "creditUrl": "https://unsplash.com/@slenderrowantree?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "black-forest": {
+    "url": "https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62",
+    "alt": "A layered chocolate cake with cream and dark cherries",
+    "credit": "Jacob Thomas",
+    "creditUrl": "https://unsplash.com/@jacob225?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "kanelbulle": {
+    "url": "https://images.unsplash.com/photo-1602077812176-1bd3ff433d74",
+    "alt": "Knotted cinnamon buns on paper",
+    "credit": "Oscar Nord",
+    "creditUrl": "https://unsplash.com/@oscnord?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "victoria-sponge": {
+    "url": "https://images.unsplash.com/photo-1611980740456-f5d7fddab908",
+    "alt": "A Victoria sponge cake filled with jam",
+    "credit": "Nick Fewings",
+    "creditUrl": "https://unsplash.com/@jannerboy62?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "scones": {
+    "url": "https://images.unsplash.com/photo-1589114471223-dec0d8d572c6",
+    "alt": "Scones with cream and jam on a white plate",
+    "credit": "Sarah Kilian",
+    "creditUrl": "https://unsplash.com/@rojekilian?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "basque-cheesecake": {
+    "url": "https://images.unsplash.com/photo-1638519595578-0cc8d56cf7c6",
+    "alt": "Basque cheesecake with a dark burnt top",
+    "credit": "Luna Hu",
+    "creditUrl": "https://unsplash.com/@hyue?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "baklava": {
+    "url": "https://images.unsplash.com/photo-1617806501553-d3a6a3a7b227",
+    "alt": "Two pieces of pistachio baklava",
+    "credit": "Ömer Haktan Bulut",
+    "creditUrl": "https://unsplash.com/@omerhaktan?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "basbousa": {
+    "url": "https://images.unsplash.com/photo-1772469625117-412cb49042e6",
+    "alt": "Squares of syrup-soaked semolina cake topped with nuts",
+    "credit": "Mohammad Fahim",
+    "creditUrl": "https://unsplash.com/@dischef?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "castella": {
+    "url": "https://images.unsplash.com/photo-1734520574435-42fb5dddb46a",
+    "alt": "A Castella sponge being cut into slices",
+    "credit": "Hailey Tong",
+    "creditUrl": "https://unsplash.com/@haileytong?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "melonpan": {
+    "url": "https://images.unsplash.com/photo-1763469866616-2d7d7198c46c",
+    "alt": "A melon pan bun with a cookie crust beside a coffee",
+    "credit": "note thanun",
+    "creditUrl": "https://unsplash.com/@notethanun?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "egg-tart": {
+    "url": "https://images.unsplash.com/photo-1637273483570-10e72651892e",
+    "alt": "Three Hong Kong egg tarts on a dark plate",
+    "credit": "Moonyang Lin",
+    "creditUrl": "https://unsplash.com/@interniweeni?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "mooncake": {
+    "url": "https://images.unsplash.com/photo-1601727175630-f4500cfc1c0e",
+    "alt": "A mooncake with a printed pattern on top",
+    "credit": "Houses Cheung",
+    "creditUrl": "https://unsplash.com/@housescheung?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "ny-cheesecake": {
+    "url": "https://images.unsplash.com/photo-1702925614886-50ad13c88d3f",
+    "alt": "A slice of cheesecake with blueberries",
+    "credit": "A Studios",
+    "creditUrl": "https://unsplash.com/@an78725?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "brownie": {
+    "url": "https://images.unsplash.com/photo-1636743715220-d8f8dd900b87",
+    "alt": "A stack of fudgy brownies",
+    "credit": "Anna Przepiorka",
+    "creditUrl": "https://unsplash.com/@myphotoland?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "tres-leches": {
+    "url": "https://images.unsplash.com/photo-1673974798330-23e8f4c9ae05",
+    "alt": "A slice of soaked milk cake with raspberries",
+    "credit": "Ivana M.",
+    "creditUrl": "https://unsplash.com/@ivfreedom?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "alfajores": {
+    "url": "https://images.unsplash.com/photo-1517400847543-fd27a32c8d12",
+    "alt": "Biscuits sandwiched with dulce de leche",
+    "credit": "Jordane Mathieu",
+    "creditUrl": "https://unsplash.com/@mat_graphik?utm_source=cottage_bakery&utm_medium=referral"
+  },
+  "pao-de-queijo": {
+    "url": "https://images.unsplash.com/photo-1559141680-d0bd7bc5af84",
+    "alt": "Small round cheese breads on a plate",
+    "credit": "rodolfo allen_",
+    "creditUrl": "https://unsplash.com/@rodolfoallen?utm_source=cottage_bakery&utm_medium=referral"
+  }
+}

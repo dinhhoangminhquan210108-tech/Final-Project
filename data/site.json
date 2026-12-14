@@ -1,0 +1,14 @@
+{
+  "name": "Cottage Bakery",
+  "tagline": "A small bakery with recipes from kitchens around the world.",
+  "address": "12 Hoa Su Lane, Ward 7, Phu Nhuan, Ho Chi Minh City",
+  "mapUrl": "https://www.google.com/maps/search/?api=1&query=Phu+Nhuan+Ho+Chi+Minh+City",
+  "phone": "+84 28 0000 0000",
+  "email": "hello@cottagebakery.example",
+  "hours": [
+    { "days": "Tuesday to Friday", "time": "7:00 – 18:00" },
+    { "days": "Saturday and Sunday", "time": "7:30 – 16:00" },
+    { "days": "Monday", "time": "Closed, we're baking" }
+  ],
+  "orderNotice": "Whole cakes need 48 hours' notice."
+}

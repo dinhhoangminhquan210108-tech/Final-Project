@@ -1,0 +1,213 @@
+[
+  {
+    "id": "croissant",
+    "name": "Butter Croissant",
+    "country": "France",
+    "region": "europe",
+    "description": "Laminated over three days with cultured butter, so it shatters when you bite and stays soft in the middle.",
+    "price": 45000,
+    "featured": true
+  },
+  {
+    "id": "canele",
+    "name": "Canelé",
+    "country": "France",
+    "region": "europe",
+    "description": "Baked in copper moulds from Bordeaux. A dark caramel shell around a custard of rum and vanilla.",
+    "price": 38000
+  },
+  {
+    "id": "pastel-de-nata",
+    "name": "Pastel de Nata",
+    "country": "Portugal",
+    "region": "europe",
+    "description": "Blistered egg custard in a curled puff pastry shell. Best warm, with a dusting of cinnamon.",
+    "price": 32000,
+    "featured": true
+  },
+  {
+    "id": "cannoli",
+    "name": "Sicilian Cannoli",
+    "country": "Italy",
+    "region": "europe",
+    "description": "Crisp fried shells filled to order with sweet ricotta, candied orange and pistachio.",
+    "price": 42000
+  },
+  {
+    "id": "tiramisu",
+    "name": "Tiramisu",
+    "country": "Italy",
+    "region": "europe",
+    "description": "Ladyfingers soaked in espresso, layered with mascarpone cream and finished with cocoa.",
+    "price": 65000
+  },
+  {
+    "id": "sachertorte",
+    "name": "Sachertorte",
+    "country": "Austria",
+    "region": "europe",
+    "description": "Dense chocolate sponge with a thin layer of apricot jam under a glossy chocolate glaze.",
+    "price": 68000
+  },
+  {
+    "id": "apfelstrudel",
+    "name": "Apfelstrudel",
+    "country": "Austria",
+    "region": "europe",
+    "description": "Paper-thin stretched dough rolled around apples, raisins and toasted breadcrumbs.",
+    "price": 55000
+  },
+  {
+    "id": "black-forest",
+    "name": "Black Forest Cake",
+    "country": "Germany",
+    "region": "europe",
+    "description": "Chocolate sponge, kirsch-soaked cherries and whipped cream, layered tall.",
+    "price": 72000
+  },
+  {
+    "id": "kanelbulle",
+    "name": "Kanelbulle",
+    "country": "Sweden",
+    "region": "europe",
+    "description": "A cardamom-scented cinnamon bun, knotted by hand and topped with pearl sugar.",
+    "price": 35000,
+    "featured": true
+  },
+  {
+    "id": "victoria-sponge",
+    "name": "Victoria Sponge",
+    "country": "England",
+    "region": "europe",
+    "description": "Two light butter sponges sandwiched with raspberry jam and vanilla cream. A tea-time classic.",
+    "price": 58000
+  },
+  {
+    "id": "scones",
+    "name": "Scones with Clotted Cream",
+    "country": "England",
+    "region": "europe",
+    "description": "Two buttermilk scones served with strawberry jam and thick clotted cream.",
+    "price": 48000
+  },
+  {
+    "id": "basque-cheesecake",
+    "name": "Basque Burnt Cheesecake",
+    "country": "Spain",
+    "region": "europe",
+    "description": "Baked very hot until the top is almost black, leaving a creamy, barely set centre.",
+    "price": 70000
+  },
+  {
+    "id": "baklava",
+    "name": "Pistachio Baklava",
+    "country": "Türkiye",
+    "region": "middle-east",
+    "description": "Forty layers of filo, Antep pistachios and a light syrup of sugar and lemon.",
+    "price": 40000
+  },
+  {
+    "id": "basbousa",
+    "name": "Basbousa",
+    "country": "Egypt",
+    "region": "middle-east",
+    "description": "A semolina cake soaked in orange blossom syrup and topped with a single almond.",
+    "price": 30000
+  },
+  {
+    "id": "maamoul",
+    "name": "Ma'amoul",
+    "country": "Lebanon",
+    "region": "middle-east",
+    "description": "Shortbread pressed in wooden moulds and filled with dates or walnuts.",
+    "price": 28000
+  },
+  {
+    "id": "castella",
+    "name": "Castella",
+    "country": "Japan",
+    "region": "asia",
+    "description": "A honey sponge from Nagasaki with a fine, springy crumb and a caramelised top.",
+    "price": 50000
+  },
+  {
+    "id": "melonpan",
+    "name": "Melon Pan",
+    "country": "Japan",
+    "region": "asia",
+    "description": "Soft sweet bread under a crisp cookie crust, scored in a criss-cross pattern.",
+    "price": 30000
+  },
+  {
+    "id": "egg-tart",
+    "name": "Hong Kong Egg Tart",
+    "country": "Hong Kong",
+    "region": "asia",
+    "description": "Smooth, glossy egg custard in a short, buttery crust. Baked in small batches all day.",
+    "price": 25000
+  },
+  {
+    "id": "mooncake",
+    "name": "Lotus Seed Mooncake",
+    "country": "China",
+    "region": "asia",
+    "description": "Lotus seed paste with a salted egg yolk inside a thin pastry printed with a pattern.",
+    "price": 60000
+  },
+  {
+    "id": "pandan-chiffon",
+    "name": "Pandan Chiffon",
+    "country": "Malaysia",
+    "region": "asia",
+    "description": "A tall, airy chiffon cake coloured and flavoured with fresh pandan leaf and coconut milk.",
+    "price": 55000
+  },
+  {
+    "id": "banh-bo-nuong",
+    "name": "Bánh Bò Nướng",
+    "country": "Vietnam",
+    "region": "asia",
+    "description": "Baked pandan and coconut cake with a chewy honeycomb crumb and a browned crust.",
+    "price": 35000
+  },
+  {
+    "id": "ny-cheesecake",
+    "name": "New York Cheesecake",
+    "country": "United States",
+    "region": "americas",
+    "description": "Rich, dense cream cheese filling on a graham cracker base, served with berry compote.",
+    "price": 70000
+  },
+  {
+    "id": "brownie",
+    "name": "Fudge Brownie",
+    "country": "United States",
+    "region": "americas",
+    "description": "Dark chocolate and brown butter, baked until the top crackles and the centre stays fudgy.",
+    "price": 38000
+  },
+  {
+    "id": "tres-leches",
+    "name": "Tres Leches",
+    "country": "Mexico",
+    "region": "americas",
+    "description": "Sponge soaked in three kinds of milk and topped with whipped cream and cinnamon.",
+    "price": 58000
+  },
+  {
+    "id": "alfajores",
+    "name": "Alfajores",
+    "country": "Argentina",
+    "region": "americas",
+    "description": "Crumbly cornflour biscuits sandwiched with dulce de leche and rolled in coconut.",
+    "price": 30000
+  },
+  {
+    "id": "pao-de-queijo",
+    "name": "Pão de Queijo",
+    "country": "Brazil",
+    "region": "americas",
+    "description": "Small cheese breads made with tapioca flour. Crisp outside, stretchy inside.",
+    "price": 25000
+  }
+]

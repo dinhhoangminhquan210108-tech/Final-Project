@@ -1,0 +1,65 @@
+<%- include('partials/header') %>
+<% const hero = featured[0]; %>
+<section class="hero wrap">
+  <div class="hero__text">
+    <h1>Baked in one small oven, from recipes the world handed down.</h1>
+    <p class="lede">Croissants from France, baklava from Türkiye, bánh bò nướng from just down the road. <%= bakeCount %> bakes from <%= countryCount %> countries, made fresh each morning in Phu Nhuan.</p>
+    <div class="actions">
+      <a class="button" href="/menu">See the menu</a>
+      <a class="button button--quiet" href="/visit#order">Order a whole cake</a>
+    </div>
+  </div>
+  <figure class="hero__window">
+    <% if (hero && hero.image) { %>
+      <img src="<%= imageUrl(hero.image, 900) %>"
+           srcset="<%= imageUrl(hero.image, 600) %> 600w, <%= imageUrl(hero.image, 900) %> 900w, <%= imageUrl(hero.image, 1300) %> 1300w"
+           sizes="(min-width: 900px) 42vw, 92vw" width="900" height="1100" fetchpriority="high"
+           alt="<%= hero.image.alt || hero.name %>">
+    <% } else { %>
+      <div class="hero__placeholder" aria-hidden="true"></div>
+    <% } %>
+    <figcaption>Today in the window: <%= hero ? hero.name : 'fresh bakes' %></figcaption>
+  </figure>
+</section>
+
+<section class="today" aria-labelledby="hours-title">
+  <div class="wrap today__inner">
+    <h2 id="hours-title" class="today__title">When we're open</h2>
+    <%- include('partials/hours') %>
+    <p class="today__note"><%= site.address %></p>
+  </div>
+</section>
+
+<section class="section wrap" aria-labelledby="featured-title">
+  <div class="section__head">
+    <h2 id="featured-title">Fresh this week</h2>
+    <a class="text-link" href="/menu">All <%= bakeCount %> bakes</a>
+  </div>
+  <div class="cards">
+    <% featured.forEach((bake) => { %><%- include('partials/bake-card', { bake }) %><% }) %>
+  </div>
+</section>
+
+<section class="section section--linen" aria-labelledby="origins-title">
+  <div class="wrap">
+    <h2 id="origins-title">Where the recipes come from</h2>
+    <p class="section__intro">Each recipe was learned from someone who grew up with it. Pick a part of the world to see what we bake from there.</p>
+    <ul class="origins">
+      <% regions.forEach((r) => { %>
+        <li class="origin">
+          <a class="origin__link" href="/menu?region=<%= r.id %>">
+            <span class="origin__name"><%= r.label %></span>
+            <span class="origin__countries"><%= r.countries.join(', ') %></span>
+          </a>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="section wrap order-note" aria-labelledby="order-title">
+  <h2 id="order-title">Celebrating something?</h2>
+  <p>We bake whole Sachertortes, Victoria sponges, Black Forest cakes and more to order. <%= site.orderNotice %></p>
+  <a class="button" href="/visit#order">Order a whole cake</a>
+</section>
+<%- include('partials/footer') %>

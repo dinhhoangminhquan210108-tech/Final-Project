@@ -1,0 +1,15 @@
+<%- include('partials/header') %>
+<section class="page-head wrap empty-state">
+  <% if (typeof serverError !== 'undefined' && serverError) { %>
+    <h1>Something went wrong</h1>
+    <p class="lede">The page couldn't load because of a problem on our side. Try again in a moment, or go back to the home page.</p>
+  <% } else { %>
+    <h1>We couldn't find that page</h1>
+    <p class="lede">It may have moved, or the link may have a typo. The menu has everything we bake.</p>
+  <% } %>
+  <div class="actions">
+    <a class="button" href="/menu">See the menu</a>
+    <a class="button button--quiet" href="/">Go to the home page</a>
+  </div>
+</section>
+<%- include('partials/footer') %>

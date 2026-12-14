@@ -1,0 +1,5 @@
+<dl class="hours">
+  <% site.hours.forEach((h) => { %>
+    <div class="hours__row"><dt><%= h.days %></dt><dd><%= h.time %></dd></div>
+  <% }) %>
+</dl>

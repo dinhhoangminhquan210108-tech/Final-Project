@@ -135,3 +135,18 @@ git push -u origin main
 
 Create the mailbox first under **Emails** in hPanel. In production the form
 shows an error, asking people to call, if the SMTP settings are missing or wrong.
+
+## Preview on Vercel
+
+The site also runs on Vercel, which is handy for sharing a preview. Hostinger
+stays the main home, because **Vercel can't keep community posts**: it only
+lets the app write to a temporary folder that is wiped often. On Vercel the
+community page shows a notice saying posts are deleted after a while.
+
+1. Sign in at vercel.com with GitHub, choose **Add New → Project** and import
+   this repository. Vercel detects Express on its own; keep the default settings.
+2. Under **Environment Variables**, add the ones you need (see the table in
+   the Hostinger section): `ANTHROPIC_API_KEY` for the chat, the `SMTP_*`
+   values for the contact form, and `ADMIN_PASSWORD` plus `SESSION_SECRET`
+   for `/admin`. Leave `DATA_DIR` unset.
+3. Deploy. Every push to `main` deploys again.

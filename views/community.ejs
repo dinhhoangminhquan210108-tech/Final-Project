@@ -67,6 +67,9 @@
     <h2 id="share-title" class="display">Share your <span class="script">bake</span></h2>
     <p>Post a photo and tell others what you thought. You'll need the order code printed on your receipt. Each code works for one post.</p>
     <p class="field__hint">Your post appears on this page straight away, with the name you choose. We remove posts that aren't about our bakes.</p>
+    <% if (postsNotKept) { %>
+      <div class="notice notice--error"><p><strong>This is a preview site.</strong> Posts made here are deleted after a short while.</p></div>
+    <% } %>
   </div>
 
   <div class="visit__form">

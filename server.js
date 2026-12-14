@@ -42,7 +42,13 @@ app.use(
 app.use(express.urlencoded({ extended: false, limit: '20kb' }));
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: isProd ? '7d' : 0 }));
 // Customer photos from the community page, kept outside the code folder.
-app.use('/uploads', express.static(store.UPLOAD_DIR, { maxAge: isProd ? '30d' : 0, index: false }));
+// A plain route rather than express.static, which Vercel doesn't run.
+app.get('/uploads/:file', (req, res, next) => {
+  if (!/^[\w-]+\.webp$/.test(req.params.file)) return next();
+  res.sendFile(req.params.file, { root: store.UPLOAD_DIR, maxAge: isProd ? '30d' : 0 }, (err) => {
+    if (err) next();
+  });
+});
 
 const regions = [
   { id: 'europe', label: 'Europe' },
@@ -63,6 +69,8 @@ const countryCount = new Set(bakes.map((b) => b.country)).size;
 
 const vnd = new Intl.NumberFormat('vi-VN');
 app.locals.site = site;
+// Vercel can't keep community posts, so the site says so there.
+app.locals.postsNotKept = Boolean(process.env.VERCEL);
 // The chat button only appears when an Anthropic API key is set.
 app.locals.chatEnabled = assistant.isEnabled();
 app.locals.formatPrice = (value) => `${vnd.format(value)} ₫`;
@@ -171,9 +179,14 @@ app.use((err, req, res, next) => {
   res.status(500).render('404', { title: 'Something went wrong', serverError: true });
 });
 
-app.listen(PORT, () => {
-  console.log(`Cottage Bakery is running on http://localhost:${PORT}`);
-});
+// Vercel runs the exported app itself; everywhere else, start a server.
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Cottage Bakery is running on http://localhost:${PORT}`);
+  });
+}
+
+module.exports = app;
 
 function loadImages() {
   try {

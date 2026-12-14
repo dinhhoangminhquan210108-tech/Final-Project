@@ -49,8 +49,13 @@ const countryCount = new Set(bakes.map((b) => b.country)).size;
 const vnd = new Intl.NumberFormat('vi-VN');
 app.locals.site = site;
 app.locals.formatPrice = (value) => `${vnd.format(value)} ₫`;
+// Local images (paths starting with "/") are served as they are;
+// Unsplash images are resized by Unsplash's image CDN.
+app.locals.isLocalImage = (image) => image.url.startsWith('/');
 app.locals.imageUrl = (image, width) =>
-  `${image.url}${image.url.includes('?') ? '&' : '?'}auto=format&fit=crop&w=${width}&q=70`;
+  image.url.startsWith('/')
+    ? image.url
+    : `${image.url}${image.url.includes('?') ? '&' : '?'}auto=format&fit=crop&w=${width}&q=70`;
 
 app.use((req, res, next) => {
   res.locals.currentPath = req.path;

@@ -2,11 +2,13 @@
   <figure class="card__photo">
     <% if (bake.image) { %>
       <img src="<%= imageUrl(bake.image, 640) %>"
-           srcset="<%= imageUrl(bake.image, 420) %> 420w, <%= imageUrl(bake.image, 640) %> 640w, <%= imageUrl(bake.image, 960) %> 960w"
-           sizes="(min-width: 1100px) 340px, (min-width: 700px) 45vw, 92vw"
+           <% if (!isLocalImage(bake.image)) { %>srcset="<%= imageUrl(bake.image, 420) %> 420w, <%= imageUrl(bake.image, 640) %> 640w, <%= imageUrl(bake.image, 960) %> 960w"
+           sizes="(min-width: 1100px) 340px, (min-width: 700px) 45vw, 92vw"<% } %>
            width="640" height="480" loading="lazy" decoding="async"
            alt="<%= bake.image.alt || bake.name %>">
-      <figcaption class="credit">Photo: <a href="<%= bake.image.creditUrl %>"><%= bake.image.credit %></a></figcaption>
+      <% if (bake.image.credit) { %>
+        <figcaption class="credit">Photo: <% if (bake.image.creditUrl) { %><a href="<%= bake.image.creditUrl %>"><%= bake.image.credit %></a><% } else { %><%= bake.image.credit %><% } %></figcaption>
+      <% } %>
     <% } else { %>
       <div class="card__placeholder" role="img" aria-label="Photo of <%= bake.name %> coming soon">
         <svg viewBox="0 0 120 80" aria-hidden="true"><path d="M10 64h100M24 64c0-22 16-36 36-36s36 14 36 36M60 28v-8m-4 0h8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>

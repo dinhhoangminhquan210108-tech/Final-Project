@@ -79,7 +79,8 @@ deploy log for these two packages.
 
 ## Chat assistant
 
-Every page (except `/admin`) has an **Ask us** button that opens a chat with
+Every page (except `/admin`) has a round chatbot icon in the bottom-left
+corner that opens a chat with
 Claude, Anthropic's AI assistant. It answers questions about the menu, prices,
 opening hours, ordering and the community page, using the facts in
 `data/site.json` and `data/bakes.json`, so keep those files up to date.

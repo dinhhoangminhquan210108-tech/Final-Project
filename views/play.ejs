@@ -1,0 +1,68 @@
+<%- include('partials/header') %>
+<section class="game wrap" data-state="intro" aria-labelledby="game-title">
+  <header class="game__head">
+    <p class="eyebrow eyebrow--dark">A little game</p>
+    <h1 id="game-title">Morning Oven</h1>
+    <p class="lede">The first customers are at the door. Add each ingredient in the order on the recipe card, then put the bake in the oven. You have <%= game.seconds %> seconds.</p>
+  </header>
+
+  <noscript><p class="game__note">This game needs JavaScript turned on.</p></noscript>
+
+  <div class="game__panel game__intro">
+    <ul class="plain-list game__rules">
+      <li><strong>Follow the card.</strong> Tap the ingredients in order. On a keyboard, press 1 to 8.</li>
+      <li><strong>Bake it.</strong> When the bowl is full, press <em>Into the oven</em> (or Enter). You earn the bake's menu price.</li>
+      <li><strong>Mind your hands.</strong> A wrong ingredient spills the bowl and costs <%= game.mistakePenalty %> seconds. A bake with no spills earns a tip.</li>
+    </ul>
+    <button class="pill pill--dark" type="button" data-action="start">Open the bakery</button>
+  </div>
+
+  <div class="game__board" hidden>
+    <dl class="game__stats">
+      <div><dt>Time</dt><dd><span data-out="time" role="timer" aria-live="off"><%= game.seconds %></span>s</dd></div>
+      <div><dt>Earned</dt><dd data-out="earned">0 ₫</dd></div>
+      <div><dt>Bakes served</dt><dd data-out="served">0</dd></div>
+    </dl>
+    <div class="game__timebar" aria-hidden="true"><span data-out="timebar"></span></div>
+
+    <div class="game__kitchen">
+      <article class="game__order" aria-live="polite">
+        <img class="game__photo" data-out="photo" alt="" width="320" height="240" hidden>
+        <div class="game__order-body">
+          <p class="game__order-label">Order for</p>
+          <h2 class="game__order-name" data-out="name"></h2>
+          <p class="game__order-meta"><span data-out="country"></span> · <span data-out="price"></span></p>
+          <ol class="game__recipe" data-out="recipe" aria-label="Recipe"></ol>
+        </div>
+      </article>
+
+      <div class="game__work">
+        <div class="game__bowl" data-out="bowl-box">
+          <p class="game__bowl-label">Mixing bowl</p>
+          <ul class="game__bowl-items" data-out="bowl" aria-label="In the bowl"></ul>
+          <div class="game__oven-bar" aria-hidden="true"><span></span></div>
+        </div>
+        <div class="game__pantry" role="group" aria-label="Pantry" data-out="pantry"></div>
+        <div class="game__actions">
+          <button class="pill pill--dark" type="button" data-action="bake" disabled>Into the oven</button>
+          <button class="pill pill--light" type="button" data-action="empty">Empty the bowl</button>
+        </div>
+        <p class="game__message" data-out="message" role="status"></p>
+      </div>
+    </div>
+  </div>
+
+  <div class="game__panel game__over" hidden>
+    <h2>Closing time</h2>
+    <p class="game__result" data-out="result"></p>
+    <p class="game__best" data-out="best"></p>
+    <div class="game__over-actions">
+      <button class="pill pill--dark" type="button" data-action="start">Play again</button>
+      <a class="pill pill--light" href="/menu">Order the real thing</a>
+    </div>
+  </div>
+
+  <script type="application/json" id="game-data"><%- JSON.stringify(game).replace(/</g, '\\u003c') %></script>
+</section>
+<script src="/js/game.js" defer></script>
+<%- include('partials/footer') %>

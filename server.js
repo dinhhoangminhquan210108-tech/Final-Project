@@ -67,6 +67,30 @@ const withRatings = (list) => {
 };
 const countryCount = new Set(bakes.map((b) => b.country)).size;
 
+// The Morning Oven game: each order is a bake from the menu with a short recipe.
+const game = require('./data/game.json');
+// Built on first use, once app.locals.imageUrl exists.
+let gameData;
+const buildGameData = () => ({
+  seconds: game.seconds,
+  mistakePenalty: game.mistakePenalty,
+  perfectTip: game.perfectTip,
+  ingredients: game.ingredients,
+  orders: Object.entries(game.recipes)
+    .filter(([id]) => bakeById[id])
+    .map(([id, steps]) => {
+      const bake = bakeById[id];
+      return {
+        id,
+        name: bake.name,
+        country: bake.country,
+        price: bake.price,
+        steps,
+        image: bake.image ? { url: app.locals.imageUrl(bake.image, 320), alt: bake.image.alt } : null,
+      };
+    }),
+});
+
 const vnd = new Intl.NumberFormat('vi-VN');
 app.locals.site = site;
 // Vercel can't keep community posts, so the site says so there.
@@ -108,6 +132,11 @@ app.get('/', (req, res) => {
 app.get('/menu', (req, res) => {
   const active = regions.some((r) => r.id === req.query.region) ? req.query.region : 'all';
   res.render('menu', { title: 'Menu', menu: withRatings(menu), regions, active });
+});
+
+app.get('/play', (req, res) => {
+  gameData ||= buildGameData();
+  res.render('play', { title: 'Morning Oven game', game: gameData });
 });
 
 app.get('/our-story', (req, res) => {

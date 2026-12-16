@@ -1,0 +1,30 @@
+{
+  "seconds": 90,
+  "mistakePenalty": 3,
+  "perfectTip": 5000,
+  "ingredients": [
+    { "id": "flour", "name": "Flour", "color": "#efe4d2" },
+    { "id": "butter", "name": "Butter", "color": "#f3d27a" },
+    { "id": "sugar", "name": "Sugar", "color": "#ffffff" },
+    { "id": "eggs", "name": "Eggs", "color": "#f0a43a" },
+    { "id": "milk", "name": "Milk", "color": "#dce9f2" },
+    { "id": "cocoa", "name": "Cocoa", "color": "#5a3220" },
+    { "id": "nuts", "name": "Nuts", "color": "#9bbf5a" },
+    { "id": "fruit", "name": "Fruit", "color": "#c8434f" }
+  ],
+  "recipes": {
+    "croissant": ["flour", "milk", "butter", "butter"],
+    "canele": ["milk", "eggs", "sugar", "flour"],
+    "pastel-de-nata": ["flour", "butter", "eggs", "milk", "sugar"],
+    "sachertorte": ["cocoa", "butter", "eggs", "sugar", "fruit"],
+    "apfelstrudel": ["flour", "fruit", "sugar", "nuts"],
+    "black-forest": ["cocoa", "eggs", "sugar", "fruit"],
+    "kanelbulle": ["flour", "milk", "butter", "sugar"],
+    "victoria-sponge": ["butter", "sugar", "eggs", "flour", "fruit"],
+    "baklava": ["flour", "butter", "nuts", "sugar"],
+    "castella": ["eggs", "sugar", "flour", "milk"],
+    "egg-tart": ["flour", "butter", "eggs", "milk"],
+    "brownie": ["cocoa", "butter", "sugar", "eggs", "flour"],
+    "alfajores": ["flour", "butter", "sugar", "milk"]
+  }
+}

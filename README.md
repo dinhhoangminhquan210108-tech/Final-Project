@@ -98,6 +98,13 @@ platform.claude.com, under API keys). Without a key the button is hidden.
 - Conversations are kept only in the visitor's browser tab and are not saved
   on the server. Messages are sent to Anthropic to generate the reply.
 
+## Morning Oven game
+
+`/play` is a small game: a customer orders a bake from the menu, you add its ingredients in order and put it in the oven before the 90 seconds run out. Each bake earns its menu price; a wrong ingredient spills the bowl and costs 3 seconds.
+
+- Recipes, ingredients, round length and the tip are in `data/game.json`. A recipe only shows up if its bake id is also in `data/bakes.json`.
+- The game runs in the browser (`public/js/game.js`). The best score is kept in that browser only; nothing is sent to the server.
+
 ## Push to GitHub
 
 Create an empty repository on GitHub (no README), then:

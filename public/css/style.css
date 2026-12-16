@@ -1774,3 +1774,471 @@ code {
   .chat__toggle { transition: none; }
   .chat__msg.is-typing::after { animation: none; }
 }
+
+/* Morning Oven game */
+.game [hidden] {
+  display: none !important;
+}
+
+.game {
+  padding-block: var(--space-xl);
+}
+
+.game__head {
+  max-width: 42rem;
+}
+
+.game__head h1 {
+  font-size: var(--step-4);
+  line-height: 0.95;
+}
+
+.game__panel {
+  max-width: 42rem;
+  margin-top: var(--space-l);
+  padding: var(--space-l);
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+
+.game__rules {
+  margin-top: 0;
+}
+
+.game__over h2 {
+  margin-top: 0;
+  font-size: var(--step-3);
+}
+
+.game__result {
+  font-size: var(--step-1);
+}
+
+.game__best {
+  color: var(--muted);
+}
+
+.game__over-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+  margin-top: var(--space-m);
+}
+
+.game__note {
+  padding: var(--space-s);
+  border-radius: var(--radius-card);
+  background: var(--latte);
+}
+
+.game__board {
+  margin-top: var(--space-l);
+}
+
+.game__stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--space-s);
+  margin: 0;
+}
+
+.game__stats div {
+  padding: 0.75rem 1rem;
+  border-radius: 0.9rem;
+  background: var(--espresso);
+  color: var(--on-dark);
+}
+
+.game__stats dt {
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--on-dark-muted);
+}
+
+.game__stats dd {
+  margin: 0.15rem 0 0;
+  font: 600 var(--step-2)/1.1 var(--font-display);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.game__timebar {
+  height: 0.4rem;
+  margin-top: var(--space-s);
+  border-radius: 999px;
+  background: var(--latte);
+  overflow: hidden;
+}
+
+.game__timebar span {
+  display: block;
+  height: 100%;
+  background: var(--caramel);
+  transform-origin: left;
+  transition: transform 0.1s linear;
+}
+
+.game.is-hurry .game__timebar span {
+  background: #a8322a;
+}
+
+.game.is-hurry [data-out='time'] {
+  color: #f3a59a;
+}
+
+.game__kitchen {
+  display: grid;
+  gap: var(--space-m);
+  margin-top: var(--space-m);
+}
+
+.game__order,
+.game__bowl {
+  border-radius: var(--radius-card);
+  background: var(--paper);
+  box-shadow: var(--shadow-card);
+}
+
+.game__order {
+  display: flex;
+  gap: var(--space-s);
+  align-items: flex-start;
+  padding: var(--space-s);
+}
+
+.game__photo {
+  display: block;
+  flex: none;
+  width: 6.5rem;
+  height: 6.5rem;
+  border-radius: 0.9rem;
+  object-fit: cover;
+}
+
+.game__order-body {
+  flex: 1;
+  min-width: 0;
+}
+
+/* While playing, keep the board in view: a smaller title and no intro text. */
+.game[data-state='playing'] {
+  padding-top: var(--space-m);
+}
+
+.game[data-state='playing'] .game__head h1 {
+  font-size: var(--step-3);
+}
+
+.game[data-state='playing'] .game__head .lede,
+.game[data-state='playing'] .game__head .eyebrow {
+  display: none;
+}
+
+.game[data-state='playing'] .game__board {
+  margin-top: var(--space-s);
+}
+
+.game__order-label,
+.game__bowl-label {
+  margin: 0;
+  font-size: 0.72rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.game__order-name {
+  margin: 0.2rem 0 0;
+  font-size: var(--step-2);
+}
+
+.game__order-meta {
+  margin: 0.2rem 0 var(--space-s);
+  color: var(--muted);
+}
+
+.game__recipe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+
+.game__recipe li {
+  counter-increment: step;
+  padding: 0.35rem 0.8rem;
+  border: 1px solid var(--latte);
+  border-radius: 999px;
+  font-size: 0.95rem;
+}
+
+.game__recipe li::before {
+  content: counter(step) '. ';
+  color: var(--muted);
+}
+
+.game__recipe li.is-next {
+  border-color: var(--espresso);
+  background: var(--espresso);
+  color: var(--on-dark);
+}
+
+.game__recipe li.is-next::before {
+  color: var(--on-dark-muted);
+}
+
+.game__recipe li.is-done {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.game__work {
+  display: grid;
+  gap: var(--space-s);
+  align-content: start;
+}
+
+.game__bowl {
+  position: relative;
+  min-height: 7rem;
+  padding: var(--space-s) var(--space-m);
+  overflow: hidden;
+}
+
+.game__bowl-items {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  min-height: 2.2rem;
+  margin: 0.6rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.game__bowl-items li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: 999px;
+  background: var(--cream);
+  font-size: 0.9rem;
+  animation: game-drop 0.25s ease-out;
+}
+
+.game__bowl-items li::before {
+  content: '';
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1px solid rgb(42 26 16 / 0.25);
+  border-radius: 50%;
+  background: var(--swatch);
+}
+
+.game__oven-bar {
+  position: absolute;
+  inset: auto 0 0;
+  height: 0.35rem;
+  background: var(--latte);
+  opacity: 0;
+}
+
+.game__oven-bar span {
+  display: block;
+  height: 100%;
+  background: var(--caramel-deep);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.game__bowl.is-baking .game__oven-bar {
+  opacity: 1;
+}
+
+.game__bowl.is-baking .game__oven-bar span {
+  transform: scaleX(1);
+  transition: transform 0.9s linear;
+}
+
+.game__bowl.is-spilling {
+  animation: game-shake 0.35s ease;
+}
+
+.game__pantry {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+.game__ingredient {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 48px;
+  padding: 0.5rem 0.8rem;
+  border: 1px solid var(--latte);
+  border-radius: 0.8rem;
+  background: var(--paper);
+  color: var(--ink);
+  font: 500 0.95rem/1.2 var(--font-body);
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.game__ingredient:hover {
+  border-color: var(--caramel);
+  background: var(--cream);
+}
+
+.game__ingredient:active {
+  transform: scale(0.97);
+}
+
+.game__ingredient:disabled {
+  cursor: wait;
+  opacity: 0.55;
+}
+
+.game__swatch {
+  flex: none;
+  width: 1.4rem;
+  height: 1.4rem;
+  border: 1px solid rgb(42 26 16 / 0.25);
+  border-radius: 50%;
+}
+
+.game__ingredient-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.game__ingredient kbd {
+  font: 0.75rem var(--font-body);
+  color: var(--muted);
+}
+
+.game__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.game__actions .pill {
+  flex: 1 1 10rem;
+}
+
+.game__actions .pill:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.game__message {
+  min-height: 1.5em;
+  margin: 0;
+  color: var(--muted);
+}
+
+.game__message.is-error {
+  color: #a8322a;
+}
+
+@media (min-width: 600px) {
+  .game__pantry {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 900px) {
+  .game__kitchen {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
+
+  .game__order {
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+  }
+
+  .game__photo {
+    width: 100%;
+    height: 12rem;
+    border-radius: 0;
+  }
+
+  .game__order-body {
+    padding: var(--space-m);
+  }
+}
+
+@media (max-width: 480px) {
+  .game__panel {
+    padding: var(--space-m);
+  }
+
+  .game__stats div {
+    padding: 0.6rem 0.7rem;
+  }
+
+  .game__stats dt {
+    letter-spacing: 0.08em;
+  }
+
+  .game__photo {
+    width: 4.5rem;
+    height: 4.5rem;
+  }
+
+  .game[data-state='playing'] .game__head h1 {
+    font-size: var(--step-2);
+  }
+
+  .game__kitchen {
+    gap: var(--space-s);
+  }
+
+  .game__bowl {
+    min-height: 0;
+    padding-block: 0.75rem;
+  }
+
+  .game__bowl-items {
+    margin-top: 0.4rem;
+  }
+
+  .game__stats dd {
+    font-size: var(--step-1);
+  }
+}
+
+@media (hover: none) {
+  .game__ingredient kbd {
+    display: none;
+  }
+}
+
+@keyframes game-drop {
+  from { opacity: 0; transform: translateY(-0.5rem); }
+}
+
+@keyframes game-shake {
+  25% { transform: translateX(-6px) rotate(-1deg); }
+  75% { transform: translateX(6px) rotate(1deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game__bowl-items li,
+  .game__bowl.is-spilling {
+    animation: none;
+  }
+
+  .game__timebar span,
+  .game__bowl.is-baking .game__oven-bar span {
+    transition: none;
+  }
+}

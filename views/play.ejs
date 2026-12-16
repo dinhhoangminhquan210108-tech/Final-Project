@@ -1,5 +1,6 @@
 <%- include('partials/header') %>
 <section class="game wrap" data-state="intro" aria-labelledby="game-title">
+  <%- include('partials/ingredients') %>
   <header class="game__head">
     <p class="eyebrow eyebrow--dark">A little game</p>
     <h1 id="game-title">Morning Oven</h1>
@@ -68,9 +69,12 @@
               <circle class="game__oven-knob" cx="24" cy="30" r="4"/>
               <circle class="game__oven-knob" cx="38" cy="30" r="4"/>
               <circle class="game__oven-light" cx="98" cy="30" r="3.5"/>
-              <rect class="game__oven-window" x="22" y="46" width="76" height="38" rx="6"/>
-              <rect class="game__oven-glow" x="22" y="46" width="76" height="38" rx="6"/>
-              <rect class="game__oven-handle" x="30" y="40" width="60" height="3" rx="1.5"/>
+              <rect class="game__oven-inside" x="22" y="46" width="76" height="38" rx="6"/>
+              <g class="game__oven-door">
+                <rect class="game__oven-window" x="22" y="46" width="76" height="38" rx="6"/>
+                <rect class="game__oven-glow" x="22" y="46" width="76" height="38" rx="6"/>
+                <rect class="game__oven-handle" x="30" y="40" width="60" height="3" rx="1.5"/>
+              </g>
             </svg>
           </div>
           <div class="game__oven-bar" aria-hidden="true"><span></span></div>

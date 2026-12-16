@@ -24,6 +24,23 @@
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const SVG_NS = 'http://www.w3.org/2000/svg';
 
+  // An ingredient illustration from the sprite on the page.
+  function icon(id, className) {
+    const svg = document.createElementNS(SVG_NS, 'svg');
+    svg.setAttribute('class', className);
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    const use = document.createElementNS(SVG_NS, 'use');
+    use.setAttribute('href', `#ing-${id}`);
+    svg.append(use);
+    return svg;
+  }
+
+  // Load every order photo up front, so a new order never shows the last one's picture.
+  for (const order of data.orders) {
+    if (order.image) new Image().src = order.image.url;
+  }
+
   let state = null;
   let timer = null;
 
@@ -33,9 +50,13 @@
     button.type = 'button';
     button.className = 'game__ingredient';
     button.dataset.id = ing.id;
-    button.innerHTML = `<span class="game__swatch" aria-hidden="true"></span><span class="game__ingredient-name"></span><kbd aria-hidden="true">${index + 1}</kbd>`;
-    button.querySelector('.game__swatch').style.background = ing.color;
-    button.querySelector('.game__ingredient-name').textContent = ing.name;
+    const name = document.createElement('span');
+    name.className = 'game__ingredient-name';
+    name.textContent = ing.name;
+    const key = document.createElement('kbd');
+    key.setAttribute('aria-hidden', 'true');
+    key.textContent = index + 1;
+    button.append(icon(ing.id, 'game__ing-icon'), name, key);
     button.addEventListener('click', () => add(ing.id));
     $('pantry').append(button);
     return button;
@@ -52,7 +73,7 @@
   function fly(id) {
     if (reduceMotion.matches) return;
     const button = pantryButtons.find((b) => b.dataset.id === id);
-    const from = button.querySelector('.game__swatch').getBoundingClientRect();
+    const from = button.querySelector('.game__ing-icon').getBoundingClientRect();
     const to = bowlArt.getBoundingClientRect();
     const x = from.left + from.width / 2;
     const y = from.top + from.height / 2;
@@ -60,7 +81,7 @@
     const dy = to.top + to.height * 0.3 - y;
     const dot = document.createElement('span');
     dot.className = 'game__fly';
-    dot.style.background = ingredientById[id].color;
+    dot.append(icon(id, 'game__fly-icon'));
     dot.style.left = `${x}px`;
     dot.style.top = `${y}px`;
     document.body.append(dot);
@@ -74,6 +95,49 @@
         { duration: 420, easing: 'cubic-bezier(.45,.05,.55,.95)' }
       )
       .finished.finally(() => dot.remove());
+  }
+
+  // The finished bake pops out of the oven, bounces, then flies to "Bakes served".
+  function comeOutOfOven(order) {
+    const servedBox = $('served').parentElement;
+    if (reduceMotion.matches) return;
+    const from = root.querySelector('.game__oven-inside').getBoundingClientRect();
+    const to = servedBox.getBoundingClientRect();
+    const x = from.left + from.width / 2;
+    const y = from.top + from.height / 2;
+    const dx = to.left + to.width / 2 - x;
+    const dy = to.top + to.height / 2 - y;
+
+    const bake = document.createElement('span');
+    bake.className = 'game__out';
+    if (order.image) {
+      const img = document.createElement('img');
+      img.src = order.image.url;
+      img.alt = '';
+      bake.append(img);
+    } else {
+      bake.classList.add('game__out--bun');
+    }
+    bake.style.left = `${x}px`;
+    bake.style.top = `${y}px`;
+    document.body.append(bake);
+
+    replay(bowlBox, 'is-opening');
+    const at = (tx, ty, scale) => `translate(calc(-50% + ${tx}px), calc(-50% + ${ty}px)) scale(${scale})`;
+    bake
+      .animate(
+        [
+          { transform: at(0, 0, 0.2), opacity: 0 },
+          { transform: at(0, 4, 0.55), opacity: 1, offset: 0.12 },
+          { transform: at(0, -58, 1.25), offset: 0.35, easing: 'ease-in' },
+          { transform: at(0, -36, 1.05), offset: 0.48, easing: 'ease-out' },
+          { transform: at(0, -46, 1.12), offset: 0.6, easing: 'ease-in-out' },
+          { transform: at(dx, dy, 0.3), opacity: 0.6 },
+        ],
+        { duration: 1500, easing: 'ease-out' }
+      )
+      .finished.then(() => replay(servedBox, 'is-bump'))
+      .finally(() => bake.remove());
   }
 
   // "+45.000 ₫" rising out of the Earned box.
@@ -124,6 +188,7 @@
     $('price').textContent = money(order.price);
     const photo = $('photo');
     if (order.image) {
+      if (!photo.src.endsWith(order.image.url)) photo.removeAttribute('src');
       photo.src = order.image.url;
       photo.alt = order.image.alt;
       photo.hidden = false;
@@ -140,7 +205,7 @@
     recipe.replaceChildren(
       ...order.steps.map((id, i) => {
         const li = document.createElement('li');
-        li.textContent = ingredientById[id].name;
+        li.append(icon(id, 'game__step-icon'), ingredientById[id].name);
         if (i < bowl.length) li.className = 'is-done';
         else if (i === bowl.length) li.className = 'is-next';
         return li;
@@ -209,6 +274,7 @@
       const tip = state.spills === 0 ? data.perfectTip : 0;
       state.earned += state.order.price + tip;
       floatMoney(state.order.price + tip);
+      comeOutOfOven(state.order);
       replay(bowlBox, 'is-served');
       state.served += 1;
       say(tip ? `${state.order.name} served, plus a ${money(tip)} tip for a clean bowl.` : `${state.order.name} served.`);

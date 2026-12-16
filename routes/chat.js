@@ -1,7 +1,6 @@
 const express = require('express');
 const { rateLimit } = require('express-rate-limit');
-const Anthropic = require('@anthropic-ai/sdk');
-const { createAssistant, isEnabled } = require('../lib/assistant');
+const { createAssistant, isEnabled, isBusyError, errorStatus } = require('../lib/assistant');
 
 const MAX_TURNS = 12; // messages sent to the model; older ones are dropped
 const MAX_USER_CHARS = 1000;
@@ -51,10 +50,10 @@ module.exports = function chatRoutes({ site, menu }) {
       }
     } catch (err) {
       if (abort.signal.aborted) return; // the visitor closed the page
-      console.error('Chat reply failed:', err instanceof Anthropic.APIError ? `${err.status} ${err.message}` : err.message);
-      const busy = err instanceof Anthropic.RateLimitError || err instanceof Anthropic.InternalServerError;
+      const status = errorStatus(err);
+      console.error('Chat reply failed:', status ? `${status} ${err.message}` : err.message);
       send({
-        error: busy
+        error: isBusyError(err)
           ? 'The assistant is busy right now. Please try again in a minute.'
           : 'Sorry, something went wrong. Please try again, or call us.',
       });

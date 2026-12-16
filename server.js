@@ -97,6 +97,7 @@ app.locals.site = site;
 app.locals.postsNotKept = Boolean(process.env.VERCEL);
 // The chat button only appears when an Anthropic API key is set.
 app.locals.chatEnabled = assistant.isEnabled();
+app.locals.chatProvider = assistant.PROVIDER === 'gemini' ? 'Gemini' : 'Claude';
 app.locals.formatPrice = (value) => `${vnd.format(value)} ₫`;
 // SQLite stores times in UTC; show dates as they are in Vietnam.
 const dateFormat = new Intl.DateTimeFormat('en-GB', {

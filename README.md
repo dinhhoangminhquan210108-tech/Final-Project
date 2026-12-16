@@ -80,23 +80,27 @@ deploy log for these two packages.
 ## Chat assistant
 
 Every page (except `/admin`) has a round chatbot icon in the bottom-left
-corner that opens a chat with
-Claude, Anthropic's AI assistant. It answers questions about the menu, prices,
-opening hours, ordering and the community page, using the facts in
-`data/site.json` and `data/bakes.json`, so keep those files up to date.
+corner that opens a chat with an AI assistant. It answers questions about the
+menu, prices, opening hours, ordering and the community page, using the facts
+in `data/site.json` and `data/bakes.json`, so keep those files up to date.
 It can't take orders or payments; it sends people to the Visit page instead.
 
-To turn it on, set `ANTHROPIC_API_KEY` (create one in the Claude Console at
-platform.claude.com, under API keys). Without a key the button is hidden.
+The assistant runs on Google Gemini or on Claude, whichever key you set.
+Without a key the button is hidden.
 
-- Model: Claude Opus 5.5 (`claude-opus-5-5`) by default. Set `CHAT_MODEL`,
-  for example to `claude-haiku-5-5`, to spend less per message.
-- Each reply costs a little money on your Anthropic account. To keep costs
+- **Gemini (used first):** set `GEMINI_API_KEY`. Create one at
+  aistudio.google.com, under "Get API key". The default model is
+  `gemini-3.8-flash`.
+- **Claude:** set `ANTHROPIC_API_KEY` (Claude Console at platform.claude.com,
+  under API keys; it starts with `sk-ant-api03-`). The default model is
+  `claude-opus-5-5`. It's only used when `GEMINI_API_KEY` is not set.
+- `CHAT_MODEL` picks a different model from the same provider.
+- Each reply can cost a little money on that account. To keep costs
   predictable: each visitor can send 20 messages per 10 minutes, messages are
   limited to 1,000 characters, only the last 12 messages are sent, and replies
-  are kept short. You can also set a monthly spend limit in the Console.
+  are kept short. Set a spending limit with your provider too.
 - Conversations are kept only in the visitor's browser tab and are not saved
-  on the server. Messages are sent to Anthropic to generate the reply.
+  on the server. Messages are sent to Google or Anthropic to generate the reply.
 
 ## Morning Oven game
 
@@ -136,7 +140,7 @@ git push -u origin main
    | `ADMIN_PASSWORD` | password for `/admin` |
    | `SESSION_SECRET` | a long random string |
    | `DATA_DIR` | optional, see "Where the data lives" |
-   | `ANTHROPIC_API_KEY` | turns on the chat assistant |
+   | `GEMINI_API_KEY` or `ANTHROPIC_API_KEY` | turns on the chat assistant |
    | `CHAT_MODEL` | optional, see "Chat assistant" |
 
 5. Deploy. Each push to `main` can redeploy automatically if you turn that on.
@@ -154,7 +158,7 @@ community page shows a notice saying posts are deleted after a while.
 1. Sign in at vercel.com with GitHub, choose **Add New → Project** and import
    this repository. Vercel detects Express on its own; keep the default settings.
 2. Under **Environment Variables**, add the ones you need (see the table in
-   the Hostinger section): `ANTHROPIC_API_KEY` for the chat, the `SMTP_*`
+   the Hostinger section): `GEMINI_API_KEY` for the chat, the `SMTP_*`
    values for the contact form, and `ADMIN_PASSWORD` plus `SESSION_SECRET`
    for `/admin`. Leave `DATA_DIR` unset.
 3. Deploy. Every push to `main` deploys again.

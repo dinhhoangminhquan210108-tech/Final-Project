@@ -18,6 +18,11 @@
   const bakeButton = root.querySelector('[data-action="bake"]');
   const emptyButton = root.querySelector('[data-action="empty"]');
   const bowlBox = $('bowl-box');
+  const bowlArt = root.querySelector('.game__bowl-art');
+  const orderCard = root.querySelector('.game__order');
+  const earnedBox = $('earned').parentElement;
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const SVG_NS = 'http://www.w3.org/2000/svg';
 
   let state = null;
   let timer = null;
@@ -35,6 +40,50 @@
     $('pantry').append(button);
     return button;
   });
+
+  // Restarts a CSS animation class on an element.
+  function replay(el, className) {
+    el.classList.remove(className);
+    void el.getBoundingClientRect();
+    el.classList.add(className);
+  }
+
+  // A dot in the ingredient's colour that arcs from the pantry into the bowl.
+  function fly(id) {
+    if (reduceMotion.matches) return;
+    const button = pantryButtons.find((b) => b.dataset.id === id);
+    const from = button.querySelector('.game__swatch').getBoundingClientRect();
+    const to = bowlArt.getBoundingClientRect();
+    const x = from.left + from.width / 2;
+    const y = from.top + from.height / 2;
+    const dx = to.left + to.width / 2 - x;
+    const dy = to.top + to.height * 0.3 - y;
+    const dot = document.createElement('span');
+    dot.className = 'game__fly';
+    dot.style.background = ingredientById[id].color;
+    dot.style.left = `${x}px`;
+    dot.style.top = `${y}px`;
+    document.body.append(dot);
+    dot
+      .animate(
+        [
+          { transform: 'translate(-50%, -50%) scale(1)' },
+          { transform: `translate(calc(-50% + ${dx / 2}px), calc(-50% + ${dy / 2 - 70}px)) scale(1.15)`, offset: 0.5 },
+          { transform: `translate(calc(-50% + ${dx}px), calc(-50% + ${dy}px)) scale(0.5)`, opacity: 0.4 },
+        ],
+        { duration: 420, easing: 'cubic-bezier(.45,.05,.55,.95)' }
+      )
+      .finished.finally(() => dot.remove());
+  }
+
+  // "+45.000 ₫" rising out of the Earned box.
+  function floatMoney(amount) {
+    const tag = document.createElement('span');
+    tag.className = 'game__float';
+    tag.textContent = `+${money(amount)}`;
+    earnedBox.append(tag);
+    setTimeout(() => tag.remove(), 1400);
+  }
 
   function show(panel) {
     for (const el of [intro, board, over]) el.hidden = el !== panel;
@@ -82,9 +131,10 @@
       photo.hidden = true;
     }
     renderBowl();
+    replay(orderCard, 'is-arriving');
   }
 
-  function renderBowl() {
+  function renderBowl(justAdded = false) {
     const { order, bowl } = state;
     const recipe = $('recipe');
     recipe.replaceChildren(
@@ -104,6 +154,20 @@
         return li;
       })
     );
+    // Coloured layers inside the glass bowl, one per ingredient.
+    const layer = 52 / order.steps.length;
+    $('fill').replaceChildren(
+      ...bowl.map((id, i) => {
+        const rect = document.createElementNS(SVG_NS, 'rect');
+        rect.setAttribute('x', '0');
+        rect.setAttribute('y', String(90 - (i + 1) * layer));
+        rect.setAttribute('width', '140');
+        rect.setAttribute('height', String(layer + 0.5));
+        rect.setAttribute('fill', ingredientById[id].color);
+        rect.setAttribute('class', justAdded && i === bowl.length - 1 ? 'game__layer is-new' : 'game__layer');
+        return rect;
+      })
+    );
     bakeButton.disabled = state.baking || bowl.length !== order.steps.length;
   }
 
@@ -118,7 +182,9 @@
     if (id === wanted) {
       bowl.push(id);
       say(bowl.length === order.steps.length ? 'Ready for the oven.' : '');
-      renderBowl();
+      fly(id);
+      renderBowl(true);
+      replay(bowlBox, 'is-stirring');
       return;
     }
     // Wrong ingredient: spill and lose a little time.
@@ -126,9 +192,7 @@
     state.bowl = [];
     state.endsAt -= data.mistakePenalty * 1000;
     say(`Oops, that needed ${ingredientById[wanted].name}, not ${ingredientById[id].name}. The bowl spilled (−${data.mistakePenalty}s).`, true);
-    bowlBox.classList.remove('is-spilling');
-    void bowlBox.offsetWidth; // restart the shake animation
-    bowlBox.classList.add('is-spilling');
+    replay(bowlBox, 'is-spilling');
     renderBowl();
     tick();
   }
@@ -144,6 +208,8 @@
       if (!state || root.dataset.state !== 'playing') return;
       const tip = state.spills === 0 ? data.perfectTip : 0;
       state.earned += state.order.price + tip;
+      floatMoney(state.order.price + tip);
+      replay(bowlBox, 'is-served');
       state.served += 1;
       say(tip ? `${state.order.name} served, plus a ${money(tip)} tip for a clean bowl.` : `${state.order.name} served.`);
       state.baking = false;
@@ -182,7 +248,7 @@
   function finish() {
     clearInterval(timer);
     state.baking = false;
-    bowlBox.classList.remove('is-baking', 'is-spilling');
+    bowlBox.classList.remove('is-baking', 'is-spilling', 'is-stirring', 'is-served');
     setPantry(true);
     root.classList.remove('is-hurry');
 

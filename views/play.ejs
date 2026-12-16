@@ -39,7 +39,40 @@
       <div class="game__work">
         <div class="game__bowl" data-out="bowl-box">
           <p class="game__bowl-label">Mixing bowl</p>
-          <ul class="game__bowl-items" data-out="bowl" aria-label="In the bowl"></ul>
+          <ul class="game__bowl-items visually-hidden" data-out="bowl" aria-label="In the bowl"></ul>
+          <div class="game__scene" aria-hidden="true">
+            <svg class="game__bowl-art" viewBox="0 0 140 96">
+              <defs>
+                <clipPath id="game-bowl-clip"><path d="M12 30 Q15 90 70 90 Q125 90 128 30 Z"/></clipPath>
+              </defs>
+              <g class="game__spoon">
+                <rect x="88" y="2" width="6" height="46" rx="3" transform="rotate(22 91 48)"/>
+                <ellipse cx="91" cy="52" rx="7" ry="10" transform="rotate(22 91 48)"/>
+              </g>
+              <g clip-path="url(#game-bowl-clip)" data-out="fill"></g>
+              <path class="game__bowl-glass" d="M12 30 Q15 90 70 90 Q125 90 128 30 Z"/>
+              <ellipse class="game__bowl-rim" cx="70" cy="30" rx="58" ry="7"/>
+              <path class="game__bowl-shine" d="M24 42 Q28 70 46 80"/>
+              <g class="game__splash">
+                <circle cx="20" cy="24" r="4"/><circle cx="122" cy="20" r="3.5"/><circle cx="70" cy="14" r="3"/>
+              </g>
+            </svg>
+            <svg class="game__oven-art" viewBox="0 0 120 96">
+              <g class="game__steam">
+                <path d="M40 20 q-6 -7 0 -14 q6 -7 0 -14"/>
+                <path d="M60 20 q-6 -7 0 -14 q6 -7 0 -14"/>
+                <path d="M80 20 q-6 -7 0 -14 q6 -7 0 -14"/>
+              </g>
+              <rect class="game__oven-body" x="8" y="22" width="104" height="72" rx="8"/>
+              <rect class="game__oven-panel" x="8" y="22" width="104" height="16" rx="8"/>
+              <circle class="game__oven-knob" cx="24" cy="30" r="4"/>
+              <circle class="game__oven-knob" cx="38" cy="30" r="4"/>
+              <circle class="game__oven-light" cx="98" cy="30" r="3.5"/>
+              <rect class="game__oven-window" x="22" y="46" width="76" height="38" rx="6"/>
+              <rect class="game__oven-glow" x="22" y="46" width="76" height="38" rx="6"/>
+              <rect class="game__oven-handle" x="30" y="40" width="60" height="3" rx="1.5"/>
+            </svg>
+          </div>
           <div class="game__oven-bar" aria-hidden="true"><span></span></div>
         </div>
         <div class="game__pantry" role="group" aria-label="Pantry" data-out="pantry"></div>
